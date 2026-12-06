@@ -14,7 +14,7 @@ export default defineConfig(async () => {
   return {
     server: { host: '127.0.0.1', port: 5173 },
     plugins: [vinext(), cloudflare({
-      configPath: './wrangler.local.json',
+      configPath: path.join(runtime, 'wrangler.local.json'),
       inspectorPort: false,
       viteEnvironment: { name: 'rsc', childEnvironments: ['ssr'] },
     })],
